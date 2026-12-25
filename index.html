@@ -351,5 +351,19 @@ window.addEventListener('hashchange', render);
 render();
 </script>
 <a href="https://github.com/sanusi1994/-mastering-python/releases/download/v1.0/Python-Lessons.apk" style="position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:999;background:#3776ab;color:#fff;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:bold;font-size:17px;box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:nowrap;">📱 Download Android App</a>
+ <button onclick="document.getElementById('aboutMe').showModal()" style="position:fixed;bottom:150px;left:50%;transform:translateX(-50%);z-index:999;background:#fff;color:#102a43;border:2px solid #102a43;padding:10px 22px;border-radius:999px;font-weight:bold;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;cursor:pointer;">👤 About the Developer</button>
+
+<dialog id="aboutMe" style="border:none;border-radius:16px;padding:0;max-width:520px;width:92%;max-height:85vh;overflow:auto;">
+  <div style="padding:26px;font-family:Arial,sans-serif;color:#102a43;line-height:1.6;">
+    <h2 style="margin:0 0 4px;">Sanusi Camara</h2>
+    <p style="margin:0 0 16px;color:#3776ab;font-weight:bold;">Educator · Researcher · Author · Environmentalist</p>
+    <p>Sanusi Camara is a Gambian educator, researcher, author, and environmentalist. He holds a BA (Ed.) in Geography from the University of The Gambia and an MPhil in Holocene Climates from the University of Cambridge.</p>
+    <p>He is a lecturer and researcher at the University of The Gambia, with interests in machine learning, statistics, paleoecology, archeobotany, and plant diversity. Having taught more than 7,000 students, he is committed to Geography education and research.</p>
+    <p>He has written scientific papers, including <i>Climate variability over the past 12,500 years has shaped vegetation dynamics differently across West African savannas and forests</i>, and is the author of two books, including <i>Call Me Abou</i>, winner of the 2022 Nana Grey-Johnson Prize for Fiction. He serves as President of the Association of Gambian Geographers.</p>
+    <form method="dialog" style="text-align:center;margin-top:20px;">
+      <button style="background:#3776ab;color:#fff;border:none;padding:12px 34px;border-radius:999px;font-weight:bold;font-size:16px;cursor:pointer;">Close</button>
+    </form>
+  </div>
+</dialog>
  </body>
 </html>
