@@ -501,10 +501,13 @@ if(menu2 && !document.getElementById('visitCount')){
   vc.style.cssText='padding:10px 14px;font-size:14px;opacity:.85';
   vc.textContent='👀 Loading visits...';
   menu2.appendChild(vc);
-  fetch('https://sanusipython.goatcounter.com/counter/TOTAL.json')
-    .then(function(r){return r.json();})
-    .then(function(d){vc.textContent='👀 '+d.count+' visits so far';})
-    .catch(function(){vc.textContent='';});
+  Promise.all([
+  fetch('https://sanusipython.goatcounter.com/counter/%2F-mastering-python.json?t='+Date.now()).then(function(r){return r.json();}),
+  fetch('https://sanusipython.goatcounter.com/counter/%2F-mastering-python%2Findex.html.json?t='+Date.now()).then(function(r){return r.json();})
+]).then(function(a){
+  var total=(parseInt(a[0].count.replace(/,/g,''))||0)+(parseInt(a[1].count.replace(/,/g,''))||0);
+  vc.textContent='👀 '+total+' visits so far';
+}).catch(function(){vc.textContent='';});
 }
 </script>
  </body>
