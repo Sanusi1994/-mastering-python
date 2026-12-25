@@ -600,7 +600,7 @@ function copyCertDetails(){
   let text="Mastering Python Certificate\nName: "+name+"\nScore: "+certScore+"/30\nI have paid D250 by Wave to 220872763016";
   window.open("https://wa.me/220872763016?text="+encodeURIComponent(text),"_blank");
 }
-setInterval(function(){document.querySelectorAll('div,p,span').forEach(function(e){if(e.children.length===0&&e.textContent.includes('visits so far'))e.remove();});},500);
+setInterval(function(){document.querySelectorAll('div,p,span,a,li').forEach(function(e){if(e.textContent.includes('visits so far')&&e.textContent.trim().length<30)e.remove();});},500);
  </script>
  </body>
 </html>
