@@ -556,6 +556,26 @@ function openCertTest(){
   document.body.appendChild(certBox);
   showCertQ();
 }
+  function showCertQ(){
+  if(certI>=certQs.length){showCertResult();return;}
+  let q=certQs[certI];
+  certBox.innerHTML="<button onclick='certBox.remove()' style='float:right;'>✕ Close</button><h2>Final Test</h2><p>Question "+(certI+1)+" of "+certQs.length+"</p>";
+  let h=document.createElement("h3");
+  h.textContent=q[0];
+  certBox.appendChild(h);
+  q[1].forEach(function(opt,i){
+    let b=document.createElement("button");
+    b.textContent=opt;
+    b.style="display:block;width:100%;max-width:520px;text-align:left;padding:14px;margin:10px 0;font-size:16px;";
+    b.onclick=function(){answerCert(i);};
+    certBox.appendChild(b);
+  });
+}
+function answerCert(i){
+  if(i===certQs[certI][2])certScore++;
+  certI++;
+  showCertQ();
+}
 function showCertResult(){
   let pass=certScore>=21;
   certBox.innerHTML="<button onclick='certBox.remove()' style='float:right;'>✕ Close</button>"+
