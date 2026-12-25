@@ -393,5 +393,33 @@ window.addEventListener('load',function(){
 });
 </script>
  <a href="https://github.com/Sanusi1994/-mastering-python/releases/download/v1.0/Python.Lessons.apk" style="position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:999;background:#3776ab;color:#fff;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:bold;font-size:17px;box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:nowrap;">📱 Download Android App</a>
+ <style>
+#topMenuBtn{position:fixed;top:12px;right:14px;z-index:1001;background:#3776ab;color:#fff;border:none;width:44px;height:44px;border-radius:50%;font-size:26px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3);}
+#topMenu{display:none;position:fixed;top:62px;right:14px;z-index:1001;background:#fff;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);overflow:hidden;min-width:220px;}
+#topMenu a,#topMenu button{display:block;width:100%;text-align:left;padding:15px 18px;font-size:16px;color:#222;background:#fff;border:none;text-decoration:none;cursor:pointer;font-family:inherit;}
+#topMenu a:hover,#topMenu button:hover{background:#eef4fa;}
+#aboutBox{display:none;position:fixed;inset:0;z-index:1002;background:rgba(0,0,0,.55);}
+#aboutCard{background:#fff;max-width:420px;margin:12vh auto;padding:26px;border-radius:18px;text-align:center;font-family:inherit;}
+</style>
+
+<button id="topMenuBtn" onclick="var m=document.getElementById('topMenu');m.style.display=m.style.display=='block'?'none':'block';">⋮</button>
+<div id="topMenu">
+  <a href="https://github.com/Sanusi1994/-mastering-python/releases/download/v1.0/Python.Lessons.apk">📱 Download Android App</a>
+  <button onclick="document.getElementById('topMenu').style.display='none';document.getElementById('aboutBox').style.display='block';">👨‍💻 About the Developer</button>
+</div>
+<div id="aboutBox" onclick="this.style.display='none'">
+  <div id="aboutCard" onclick="event.stopPropagation()">
+    <h2>About Sanusi Camara</h2>
+    <p>Python developer and creator of Python Lessons. I built this app to help beginners learn Python step by step, free and easy.</p>
+    <button onclick="document.getElementById('aboutBox').style.display='none'" style="background:#3776ab;color:#fff;border:none;padding:11px 26px;border-radius:999px;font-size:16px;cursor:pointer;">Close</button>
+  </div>
+</div>
+<script>
+document.querySelectorAll('a,button').forEach(function(el){
+  if(el.closest('#topMenu')||el.id=='topMenuBtn'||el.closest('#aboutBox'))return;
+  var t=el.textContent.trim();
+  if(t.includes('Download Android App')||t.includes('About the Developer'))el.style.display='none';
+});
+</script>
  </body>
 </html>
