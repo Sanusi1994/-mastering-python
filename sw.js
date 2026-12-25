@@ -1,4 +1,4 @@
-const CACHE = 'mastering-python-v3';
+const CACHE = 'mastering-python-v4';
 const FILES = [
   './',
   './index.html',
