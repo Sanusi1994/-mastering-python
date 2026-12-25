@@ -493,5 +493,19 @@ if(menu && !document.getElementById('registerBtn')){
   menu.appendChild(reg);
 }
 </script>
+ <script>
+var menu2=document.getElementById('topMenu');
+if(menu2 && !document.getElementById('visitCount')){
+  var vc=document.createElement('div');
+  vc.id='visitCount';
+  vc.style.cssText='padding:10px 14px;font-size:14px;opacity:.85';
+  vc.textContent='👀 Loading visits...';
+  menu2.appendChild(vc);
+  fetch('https://sanusipython.goatcounter.com/counter/TOTAL.json')
+    .then(function(r){return r.json();})
+    .then(function(d){vc.textContent='👀 '+d.count+' visits so far';})
+    .catch(function(){vc.textContent='';});
+}
+</script>
  </body>
 </html>
