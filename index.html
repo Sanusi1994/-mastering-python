@@ -421,5 +421,22 @@ document.querySelectorAll('a,button').forEach(function(el){
   if(t.includes('Download Android App')||t.includes('About the Developer'))el.style.display='none';
 });
 </script>
+ <style>
+#aboutBox{padding:16px;box-sizing:border-box;}
+#aboutCard{max-height:86vh;overflow-y:auto;margin:4vh auto;text-align:left;font-size:16px;line-height:1.55;}
+#aboutCard h2{margin:0 0 4px;font-size:26px;}
+#aboutCard .role{color:#3776ab;font-weight:bold;margin:0 0 14px;}
+#aboutCard p{margin:0 0 12px;}
+</style>
+<script>
+document.getElementById('aboutCard').innerHTML = `
+<h2>Sanusi Camara</h2>
+<p class="role">Educator · Researcher · Author · Environmentalist</p>
+<p>Sanusi Camara is a Gambian educator, researcher, author, and environmentalist. He holds a BA (Ed.) in Geography from the University of The Gambia and an MPhil in Holocene Climates from the University of Cambridge.</p>
+<p>He is a lecturer and researcher at the University of The Gambia, with interests in machine learning, statistics, paleoecology, archeobotany, and plant diversity. Having taught more than 7,000 students, he is committed to Geography education and research.</p>
+<p>He has written scientific papers, including <i>Climate variability over the past 12,500 years has shaped vegetation dynamics differently across West African savannas and forests</i>, and is the author of two books.</p>
+<p>He created Python Lessons to help beginners learn Python step by step.</p>
+<button onclick="document.getElementById('aboutBox').style.display='none'" style="display:block;margin:16px auto 4px;background:#3776ab;color:#fff;border:none;padding:11px 30px;border-radius:999px;font-size:16px;cursor:pointer;">Close</button>`;
+</script>
  </body>
 </html>
