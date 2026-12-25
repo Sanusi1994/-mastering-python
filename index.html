@@ -581,18 +581,6 @@ function copyCertDetails(){
   navigator.clipboard.writeText(text);
   document.getElementById('certMsg').textContent="✅ Copied. Paste it on WhatsApp with your payment screenshot.";
 }
-  let pass=certScore>=21;
-  certBox.innerHTML="<button onclick='certBox.remove()' style='float:right;'>✕ Close</button>"+
-  "<h2>"+(pass?"🎉 You Passed!":"Keep Learning")+"</h2>"+
-  "<p style='font-size:20px;'>Your score: <b>"+certScore+"/30</b></p>"+
-  (pass?
-   "<p>To get your <b>Mastering Python Certificate of Completion</b> with your name:</p>"+
-   "<p>1. Pay <b>D250</b> by Wave to: <b>220872763016</b></p>"+
-   "<p>2. Send your full name, payment screenshot, and this score on WhatsApp.</p>"+
-   "<p>Your certificate will be sent to your WhatsApp.</p>"
-   :"<p>You need 21/30 to pass. Review the lessons and try again.</p>")+
-  "<button onclick='certBox.remove()' style='padding:14px 20px;font-size:16px;'>Close</button>";
-}
 </script>
  </body>
 </html>
