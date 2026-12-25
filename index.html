@@ -448,5 +448,38 @@ if(card && !card.querySelector('img')){
   card.insertBefore(img,card.firstChild);
 }
 </script>
+ <script>
+var menu=document.getElementById('topMenu');
+if(menu && !document.getElementById('shareBtn')){
+  var share=document.createElement('button');
+  share.id='shareBtn';
+  share.textContent='🔗 Share App';
+  share.onclick=function(){
+    var data={title:'Python Lessons',text:'Learn Python free with Python Lessons by Sanusi Camara',url:'https://sanusi1994.github.io/-mastering-python/'};
+    if(navigator.share){navigator.share(data);}
+    else{navigator.clipboard.writeText(data.url);alert('Link copied: '+data.url);}
+  };
+  menu.appendChild(share);
+
+  var wa=document.createElement('a');
+  wa.href='https://wa.me/220872763016?text=Hello%20Sanusi%2C%20I%20am%20using%20Python%20Lessons';
+  wa.target='_blank';
+  wa.textContent='💬 Contact on WhatsApp';
+  menu.appendChild(wa);
+
+  var books=document.createElement('button');
+  books.textContent='📚 My Books & Research ▾';
+  var links=document.createElement('div');
+  links.style.display='none';
+  links.innerHTML=
+    '<a href="https://www.researchgate.net/profile/Sanusi-Camara" target="_blank" style="padding-left:34px;">ResearchGate</a>'+
+    '<a href="https://standard.gm/repatriation-to-african-cultures/" target="_blank" style="padding-left:34px;">Standard Article</a>'+
+    '<a href="https://www.maratto.africa/people/sanusi-camara-7739d2" target="_blank" style="padding-left:34px;">MARATTO Profile</a>'+
+    '<a href="https://gm.linkedin.com/in/sanusi-camara-092bb93a2" target="_blank" style="padding-left:34px;">LinkedIn</a>';
+  books.onclick=function(){links.style.display=links.style.display=='block'?'none':'block';};
+  menu.appendChild(books);
+  menu.appendChild(links);
+}
+</script>
  </body>
 </html>
