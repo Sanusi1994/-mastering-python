@@ -556,19 +556,31 @@ function openCertTest(){
   document.body.appendChild(certBox);
   showCertQ();
 }
-function showCertQ(){
-  if(certI>=certQs.length)return showCertResult();
-  let q=certQs[certI];
-  certBox.innerHTML="<button onclick='certBox.remove()' style='float:right;'>✕ Close</button>"+
-  "<h2>🎓 Final Test</h2><p>Question "+(certI+1)+" of 30. Pass mark: 21/30</p>"+
-  "<h3>"+q[0]+"</h3>"+
-  q[1].map(function(o,i){return "<button onclick='answerCert("+i+")' style='display:block;width:100%;text-align:left;margin:8px 0;padding:14px;font-size:16px;'>"+ "ABCD"[i]+". "+o+"</button>";}).join("");
-}
-function answerCert(i){
-  if(i===certQs[certI][2])certScore++;
-  certI++;showCertQ();
-}
 function showCertResult(){
+  let pass=certScore>=21;
+  certBox.innerHTML="<button onclick='certBox.remove()' style='float:right;'>✕ Close</button>"+
+  "<h2>"+(pass?"🎉 You Passed!":"Keep Learning")+"</h2>"+
+  "<p style='font-size:20px;'>Your score: <b>"+certScore+"/30</b></p>"+
+  (pass?
+   "<h3>Write your name as it will be on the certificate:</h3>"+
+   "<input id='certName' placeholder='Example: Fatou Jallow' style='width:100%;max-width:420px;padding:14px;font-size:18px;box-sizing:border-box;'>"+
+   "<div style='background:#e8f5e9;border:2px solid #2e7d32;border-radius:10px;padding:16px;margin:18px 0;max-width:420px;'>"+
+   "<p style='margin:0;'>Pay <b>D250</b> by Wave to:</p>"+
+   "<p style='font-size:28px;font-weight:bold;margin:8px 0;'>220872763016</p>"+
+   "<p style='margin:0;'>Name: Sanusi Camara</p></div>"+
+   "<p>After payment, send your name above, your score <b>"+certScore+"/30</b>, and your payment screenshot on WhatsApp. Your certificate will be sent to you.</p>"+
+   "<button onclick='copyCertDetails()' style='padding:14px 20px;font-size:16px;'>📋 Copy My Details</button>"+
+   "<p id='certMsg'></p>"
+   :"<p>You need 21/30 to pass. Review the lessons and try again.</p>")+
+  "<br><br><button onclick='certBox.remove()' style='padding:14px 20px;font-size:16px;'>Close</button>";
+}
+function copyCertDetails(){
+  let name=document.getElementById('certName').value.trim();
+  if(!name){alert('Please write your name first');return;}
+  let text="Mastering Python Certificate\nName: "+name+"\nScore: "+certScore+"/30\nI have paid D250 by Wave to 220872763016";
+  navigator.clipboard.writeText(text);
+  document.getElementById('certMsg').textContent="✅ Copied. Paste it on WhatsApp with your payment screenshot.";
+}
   let pass=certScore>=21;
   certBox.innerHTML="<button onclick='certBox.remove()' style='float:right;'>✕ Close</button>"+
   "<h2>"+(pass?"🎉 You Passed!":"Keep Learning")+"</h2>"+
