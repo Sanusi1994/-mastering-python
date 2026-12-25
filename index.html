@@ -482,5 +482,16 @@ if(menu && !document.getElementById('shareBtn')){
 }
 </script>
  <script data-goatcounter="https://sanusipython.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+ <script>
+var menu=document.getElementById('topMenu');
+if(menu && !document.getElementById('registerBtn')){
+  var reg=document.createElement('a');
+  reg.id='registerBtn';
+  reg.href='https://docs.google.com/forms/d/e/1FAIpQLScDPBFi1rZihO4VQ86BTk6Hi8AO0HjfVLp3dANw5UFNwc-C9Q/viewform';
+  reg.target='_blank';
+  reg.textContent='✍️ Register as a Student';
+  menu.appendChild(reg);
+}
+</script>
  </body>
 </html>
