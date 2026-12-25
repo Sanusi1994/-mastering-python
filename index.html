@@ -589,7 +589,7 @@ function showCertResult(){
    "<p style='font-size:28px;font-weight:bold;margin:8px 0;'>220872763016</p>"+
    "<p style='margin:0;'>Name: Sanusi Camara</p></div>"+
    "<p>After payment, send your name above, your score <b>"+certScore+"/30</b>, and your payment screenshot on WhatsApp. Your certificate will be sent to you.</p>"+
-   "<button onclick='copyCertDetails()' style='padding:14px 20px;font-size:16px;'>📋 Copy My Details</button>"+
+   "<button onclick='copyCertDetails()' style='padding:14px 20px;font-size:16px;'>💬 Send on WhatsApp</button>"+
    "<p id='certMsg'></p>"
    :"<p>You need 21/30 to pass. Review the lessons and try again.</p>")+
   "<br><br><button onclick='certBox.remove()' style='padding:14px 20px;font-size:16px;'>Close</button>";
@@ -598,8 +598,7 @@ function copyCertDetails(){
   let name=document.getElementById('certName').value.trim();
   if(!name){alert('Please write your name first');return;}
   let text="Mastering Python Certificate\nName: "+name+"\nScore: "+certScore+"/30\nI have paid D250 by Wave to 220872763016";
-  navigator.clipboard.writeText(text);
-  document.getElementById('certMsg').textContent="✅ Copied. Paste it on WhatsApp with your payment screenshot.";
+  window.open("https://wa.me/220872763016?text="+encodeURIComponent(text),"_blank");
 }
 </script>
  </body>
